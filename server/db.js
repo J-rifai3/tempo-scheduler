@@ -23,6 +23,8 @@ db.exec(`
     created_at TEXT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id)
   );
+
+  CREATE INDEX IF NOT EXISTS idx_tasks_user_date ON tasks (user_id, date);
 `)
 
 try {

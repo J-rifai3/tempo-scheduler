@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../api'
 import { useAuth } from '../auth'
 
 export default function Login() {
   const { token, setToken, setUser } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const destination =
+    location.state?.from && location.state.from !== '/login' ? location.state.from : '/tasks'
   const [mode, setMode] = useState('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -13,9 +16,9 @@ export default function Login() {
 
   useEffect(() => {
     if (token) {
-      navigate('/tasks', { replace: true })
+      navigate(destination, { replace: true })
     }
-  }, [token, navigate])
+  }, [token, navigate, destination])
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -29,7 +32,7 @@ export default function Login() {
       localStorage.setItem('sched_token', data.token)
       setToken(data.token)
       setUser(data.user)
-      navigate('/tasks')
+      navigate(destination)
     } catch (error) {
       setStatus(error.message)
     }
@@ -51,14 +54,20 @@ export default function Login() {
             <button
               className={`button ghost ${mode === 'login' ? 'active' : ''}`}
               type="button"
-              onClick={() => setMode('login')}
+              onClick={() => {
+                setMode('login')
+                setStatus('')
+              }}
             >
               Login
             </button>
             <button
               className={`button ghost ${mode === 'register' ? 'active' : ''}`}
               type="button"
-              onClick={() => setMode('register')}
+              onClick={() => {
+                setMode('register')
+                setStatus('')
+              }}
             >
               Sign up
             </button>

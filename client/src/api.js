@@ -18,7 +18,12 @@ export async function apiFetch(path, { token, headers, ...options } = {}) {
   const data = await response.json().catch(() => ({}))
 
   if (!response.ok) {
-    throw new Error(data.error || 'Request failed')
+    throw new Error(
+      data.error ||
+        (response.status >= 500
+          ? 'The API did not answer. Start the server and try again.'
+          : 'Request failed')
+    )
   }
 
   return data

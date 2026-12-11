@@ -2,10 +2,10 @@ export default function Logo() {
   return (
     <div className="logo-mark">
       <svg viewBox="0 0 48 48" role="img" aria-label="Tempo logo">
-        <rect x="4" y="4" width="40" height="40" rx="12" fill="#0b0b0b" />
+        <rect x="4" y="4" width="40" height="40" rx="12" fill="#221e1a" />
         <path
           d="M16 28c4-7 12-11 20-12"
-          stroke="#f6c90e"
+          stroke="#e07a45"
           strokeWidth="4"
           strokeLinecap="round"
           fill="none"

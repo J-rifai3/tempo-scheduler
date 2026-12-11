@@ -1,7 +1,8 @@
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
 import { AuthProvider, useAuth } from './auth'
 import Logo from './components/Logo'
+import { TasksProvider } from './tasks-store'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Schedule from './pages/Schedule'
@@ -27,7 +28,7 @@ function AppLayout({ children }) {
             Home
           </Link>
           <Link to="/tasks" className="nav-link">
-            Plan Day
+            Plan
           </Link>
           <Link to="/schedule" className="nav-link">
             Schedule
@@ -55,6 +56,7 @@ function AppLayout({ children }) {
 
 function RequireAuth({ children }) {
   const { token, loading } = useAuth()
+  const location = useLocation()
 
   if (loading) {
     return (
@@ -66,7 +68,7 @@ function RequireAuth({ children }) {
   }
 
   if (!token) {
-    return <Navigate to="/login" replace />
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />
   }
 
   return children
@@ -102,9 +104,11 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <AppLayout>
-          <AppRoutes />
-        </AppLayout>
+        <TasksProvider>
+          <AppLayout>
+            <AppRoutes />
+          </AppLayout>
+        </TasksProvider>
       </BrowserRouter>
     </AuthProvider>
   )
